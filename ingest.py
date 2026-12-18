@@ -10,7 +10,11 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 # -----------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DOCUMENT_PATH = os.path.join(BASE_DIR, "..", "document")
+_document_folder = os.path.join(BASE_DIR, "document")
+DOCUMENT_PATH = os.getenv(
+    "DOCUMENT_PATH",
+    _document_folder if os.path.isdir(_document_folder) else BASE_DIR,
+)
 VECTOR_DB_PATH = os.path.join(BASE_DIR, "vectorstore_db")
 
 print("Document Folder :", DOCUMENT_PATH)

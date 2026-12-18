@@ -21,4 +21,7 @@ while True:
     results = db.similarity_search(question, k=1)
 
     print("\nAnswer:\n")
-    print(results[0].page_content)
+    if results:
+        print(results[0].page_content)
+    else:
+        print("I couldn't find that information in the uploaded documents.")
